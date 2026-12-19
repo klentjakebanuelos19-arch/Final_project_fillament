@@ -2,16 +2,18 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Resources\BirthdayGroups\BirthdayGroupResource;
+use App\Filament\Resources\Birthdays\BirthdayResource;
+use App\Filament\Resources\Greetings\GreetingResource;
+use App\Filament\Resources\Users\UserResource;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Assets\Css;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -32,20 +34,19 @@ class AdminPanelProvider extends PanelProvider
             ->profile()
             ->registration()
             ->spa()
+            ->assets([Css::make('task-calendar', asset('css/task-calendar.css?v=3'))])
             ->maxContentWidth('full')
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => Color::Violet,
+                'success' => Color::Purple,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
+            ->resources([
+                BirthdayResource::class,
+                BirthdayGroupResource::class,
+                GreetingResource::class,
+                UserResource::class,
+            ])
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,

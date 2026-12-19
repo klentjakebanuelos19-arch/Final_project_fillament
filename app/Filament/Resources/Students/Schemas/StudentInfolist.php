@@ -17,6 +17,7 @@ class StudentInfolist
                     ->placeholder('-'),
                 TextEntry::make('year_level')
                     ->placeholder('-'),
+                TextEntry::make('course')->badge(),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),

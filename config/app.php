@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'admin_user_id' => (int) env('ADMIN_USER_ID'),
+
+    'name' => env('APP_NAME', 'Birthday Reminder'),
 
     /*
     |--------------------------------------------------------------------------

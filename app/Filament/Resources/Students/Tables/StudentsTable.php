@@ -23,6 +23,8 @@ class StudentsTable
                     ->searchable(),
                 TextColumn::make('year_level')
                     ->searchable(),
+                TextColumn::make('course')->badge(),
+                TextColumn::make('grades_count')->label('Grades')->counts('grades')->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

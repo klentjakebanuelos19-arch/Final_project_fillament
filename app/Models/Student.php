@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Student extends Model
 {
@@ -11,10 +12,15 @@ class Student extends Model
         'name',
         'gender',
         'year_level',
-        'course'
+        'course',
     ];
 
+    public function grades(): HasMany
+    {
+        return $this->hasMany(Grade::class);
+    }
+
     protected $casts = [
-        'course' => 'array'
+        'course' => 'array',
     ];
 }
