@@ -29,9 +29,20 @@ class GreetingResource extends Resource
     {
         return $schema
             ->components([
-                Select::make('birthday_id')->label('Recipient')->relationship('birthday', 'name')->required()->searchable()->preload(),
-                Toggle::make('sent')->label('Already sent')->helperText('For tracking only. No message will be sent.'),
-                Textarea::make('message')->required()->maxLength(2000)->rows(4)->columnSpanFull(),
+                Select::make('birthday_id')
+                    ->label('Recipient')
+                    ->relationship('birthday', 'name')
+                    ->required()
+                    ->searchable()
+                    ->preload(),
+                Toggle::make('sent')
+                    ->label('Already sent')
+                    ->helperText('For tracking only. No message will be sent.'),
+                Textarea::make('message')
+                    ->required()
+                    ->maxLength(2000)
+                    ->rows(4)
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -39,8 +50,12 @@ class GreetingResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('birthday.name')->label('Recipient')->searchable(),
-                TextColumn::make('birthday.birth_date')->label('Birthday')->date('F j'),
+                TextColumn::make('birthday.name')
+                    ->label('Recipient')
+                    ->searchable(),
+                TextColumn::make('birthday.birth_date')
+                    ->label('Birthday')
+                    ->date('F j'),
                 TextColumn::make('message')->limit(50)->searchable(),
                 IconColumn::make('sent')->boolean(),
                 TextColumn::make('created_at')->date()->sortable(),

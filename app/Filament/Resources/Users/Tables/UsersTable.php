@@ -16,7 +16,10 @@ class UsersTable
                 TextColumn::make('id')->label('ID')->sortable(),
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('email')->searchable()->sortable(),
-                TextColumn::make('email_verified_at')->dateTime()->placeholder('Unverified')->sortable(),
+                TextColumn::make('email_verified_at')
+                    ->dateTime()
+                    ->placeholder('Unverified')
+                    ->sortable(),
                 TextColumn::make('created_at')->dateTime()->sortable(),
                 TextColumn::make('updated_at')->dateTime()->sortable(),
             ])

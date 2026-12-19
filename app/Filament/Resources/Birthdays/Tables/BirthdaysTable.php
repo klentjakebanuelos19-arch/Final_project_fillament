@@ -32,7 +32,11 @@ class BirthdaysTable
                 TextColumn::make('next_birthday')
                     ->state(fn (Birthday $record): string => $record->nextBirthday()->format('F j, Y')),
                 TextColumn::make('birth_date')->date()->sortable(),
-                TextColumn::make('birthdayGroup.name')->label('Group')->badge()->placeholder('No group')->searchable(),
+                TextColumn::make('birthdayGroup.name')
+                    ->label('Group')
+                    ->badge()
+                    ->placeholder('No group')
+                    ->searchable(),
             ])
             ->recordActions([
                 EditAction::make()->iconButton()->tooltip('Edit')

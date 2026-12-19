@@ -27,7 +27,10 @@ class BirthdayGroupResource extends Resource
     {
         return $schema
             ->components([
-                TextInput::make('name')->required()->unique(ignoreRecord: true)->maxLength(255),
+                TextInput::make('name')
+                    ->required()
+                    ->unique(ignoreRecord: true)
+                    ->maxLength(255),
                 Textarea::make('description')->maxLength(500)->columnSpanFull(),
             ]);
     }
@@ -38,7 +41,10 @@ class BirthdayGroupResource extends Resource
             ->columns([
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('description')->limit(40)->placeholder('-'),
-                TextColumn::make('birthdays_count')->counts('birthdays')->label('Birthdays')->sortable(),
+                TextColumn::make('birthdays_count')
+                    ->counts('birthdays')
+                    ->label('Birthdays')
+                    ->sortable(),
                 TextColumn::make('created_at')->date()->sortable(),
                 TextColumn::make('updated_at')->date()->sortable(),
             ])

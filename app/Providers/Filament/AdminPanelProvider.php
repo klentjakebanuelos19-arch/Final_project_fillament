@@ -34,7 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ->profile()
             ->registration()
             ->spa()
-            ->assets([Css::make('task-calendar', asset('css/task-calendar.css?v=3'))])
+            ->assets([Css::make('birthday-calendar', asset('css/birthday-calendar.css?v=3'))])
             ->maxContentWidth('full')
             ->colors([
                 'primary' => Color::Violet,
